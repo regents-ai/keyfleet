@@ -7,6 +7,7 @@ defmodule Keyfleet.Application do
 
   @impl true
   def start(_type, _args) do
+    :ok = :public_key.cacerts_load(CAStore.file_path())
     :ok = KeyfleetWeb.LiveCrashes.attach()
     :ok = RegentHttp.ErrorSaving.attach()
     :ok = KeyfleetWeb.VisitLog.Events.attach()

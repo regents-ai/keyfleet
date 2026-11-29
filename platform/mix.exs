@@ -40,7 +40,7 @@ defmodule Keyfleet.MixProject do
       {:phoenix, "~> 1.8.9"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:phoenix_live_view, "~> 1.2.6", override: true},
-      {:ash, "~> 3.37"},
+      {:ash, "~> 3.38 and >= 3.38.1"},
       {:ash_phoenix, "~> 2.3.26"},
       # The Claude connector's MCP address (/mcp), as ash-template serves its own.
       {:ash_ai, "~> 1.5"},
@@ -104,6 +104,7 @@ defmodule Keyfleet.MixProject do
       {:telemetry_poller, "~> 1.3"},
       {:error_tracker, "~> 0.9"},
       {:jason, "~> 1.2"},
+      {:castore, "~> 1.0 and >= 1.0.22"},
       {:yaml_elixir, "~> 2.12"},
       {:ex_keccak, "~> 0.7.8"},
       {:req, "== 0.7.5"},
