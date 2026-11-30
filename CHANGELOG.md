@@ -14810,3 +14810,14 @@ step's report).
   `performance-2x` / 4096 MB to `shared-cpu-2x` / 1024 MB now that `site`
   runs strictly in gateway + redirect mode (~274 MB BEAM RSS). `graph`
   remains `shared-cpu-2x` / 2048 MB.
+
+## 2026-11-30 — mdex 0.15.0
+
+- Moved mdex from 0.14.6 to 0.15.0 and mdex_native from 0.3.1 to 0.3.5, which closes the
+  ten advisories published against mdex 0.14.6 on 30 Nov (CVE-2026-129522,
+  CVE-2026-131906, CVE-2026-134915, CVE-2026-134916, CVE-2026-135699, CVE-2026-135775,
+  CVE-2026-136129, CVE-2026-136130, CVE-2026-136268, CVE-2026-137162) that the
+  dependency audit in `make check` refuses on. Nothing else in `platform/mix.lock`
+  moved; phoenix_live_view stays at 1.2.14. All 92 committed Markdown files render to
+  the same HTML before and after with the rooms' and the public documents' settings.
+  Not released by this change.

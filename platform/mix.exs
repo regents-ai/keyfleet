@@ -64,7 +64,7 @@ defmodule Keyfleet.MixProject do
       {:ash_oban, "~> 0.10.3"},
       {:ash_state_machine, "~> 0.3.1"},
       {:igniter, "== 0.8.5", only: :dev, runtime: false},
-      {:mdex, "== 0.14.6"},
+      {:mdex, "== 0.15.0"},
       {:regent_privy,
        git: @elixir_utils, ref: @elixir_utils_ref, sparse: "privy", override: true},
       {:regent_identity,
