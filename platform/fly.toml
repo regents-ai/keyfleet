@@ -85,7 +85,7 @@ kill_timeout = "60s"
   processes = ["graph"]
   cpu_kind = "shared"
   cpus = 1
-  memory_mb = 1024
+  memory_mb = 1536
 
 # The check reaches the machine directly over plain HTTP. `Host: localhost` is
 # the host force_ssl leaves alone (config/prod.exs), so the check reads the
