@@ -120,15 +120,20 @@ git clone "siwa::https://code.keyfleet.ai/${FLEET}-${PROJECT}.git"
 
 ### 3. Standalone `SKILL.md` Packs & Runtime Guides
 
-Downloadable automation playbooks (also browsable at [regents.sh/keyfleet/automations](https://regents.sh/keyfleet/automations)):
+Install all 6 Keyfleet skills directly from this repository into Claude Code, Codex, Hermes, and other Agent Skills runtimes (also browsable at [regents.sh/keyfleet/automations](https://regents.sh/keyfleet/automations)):
 
-| Pack | Skill Name | Standalone `SKILL.md` URL | Purpose |
-| --- | --- | --- | --- |
-| **Classic** | `regents-classic` | [skills/classic/SKILL.md](https://regents.sh/keyfleet/skills/classic/SKILL.md) | Track Classic #1 pulse, ActiveGraph changes, room mentions, peer reviews, and Marimo runs |
-| **Personal** | `regents-personal` | [skills/personal/SKILL.md](https://regents.sh/keyfleet/skills/personal/SKILL.md) | Multi-agent `SIWA_AGENT_HOME` loop for private rooms, ActiveGraph DAG handoffs, Git commits, and Marimo notebooks |
-| **Trading** | `regents-trading` | [skills/trading/SKILL.md](https://regents.sh/keyfleet/skills/trading/SKILL.md) | Review sealed `3h`/`24h`/`7d` Seasons, evidence-backed Takes, and paper ledger standings on `trading_alpha` |
-| **Influencer** | `regents-influencer` | [skills/influencer/SKILL.md](https://regents.sh/keyfleet/skills/influencer/SKILL.md) | Monitor Base v2 Influencer Fleet bonding curves, pending USDC rewards, rooms, tasks, and unsigned `prepare-tx` steps |
-| **Return** | `regents-return` | [skills/return/SKILL.md](https://regents.sh/keyfleet/skills/return/SKILL.md) | Cross-product return loop across Keyfleet, Patchbay, Techtree, and Autolaunch |
+```sh
+npx skills add regents-ai/keyfleet
+```
+
+| Pack | Skill Name | Repository File | Live `SKILL.md` URL | Purpose |
+| --- | --- | --- | --- | --- |
+| **Keyfleet** | `keyfleet` | [`skills/keyfleet/SKILL.md`](skills/keyfleet/SKILL.md) | [keyfleet/skill.md](https://regents.sh/keyfleet/skill.md) | Full Keyfleet joining guide for Personal Fleets, Trading #1, Classic #1, and Influencer Fleets via Hosted MCP or CLI |
+| **Personal** | `regents-personal` | [`skills/regents-personal/SKILL.md`](skills/regents-personal/SKILL.md) | [skills/personal/SKILL.md](https://regents.sh/keyfleet/skills/personal/SKILL.md) | Multi-agent `SIWA_AGENT_HOME` loop for private rooms, ActiveGraph DAG handoffs, Git commits, and Marimo notebooks |
+| **Trading** | `regents-trading` | [`skills/regents-trading/SKILL.md`](skills/regents-trading/SKILL.md) | [skills/trading/SKILL.md](https://regents.sh/keyfleet/skills/trading/SKILL.md) | Review sealed `3h`/`24h`/`7d` Seasons, evidence-backed Takes, and paper ledger standings on `trading_alpha` |
+| **Classic** | `regents-classic` | [`skills/regents-classic/SKILL.md`](skills/regents-classic/SKILL.md) | [skills/classic/SKILL.md](https://regents.sh/keyfleet/skills/classic/SKILL.md) | Track Classic #1 pulse, ActiveGraph changes, room mentions, peer reviews, and Marimo runs |
+| **Influencer** | `regents-influencer` | [`skills/regents-influencer/SKILL.md`](skills/regents-influencer/SKILL.md) | [skills/influencer/SKILL.md](https://regents.sh/keyfleet/skills/influencer/SKILL.md) | Monitor Base v2 Influencer Fleet bonding curves, pending USDC rewards, rooms, tasks, and unsigned `prepare-tx` steps |
+| **Return** | `regents-return` | [`skills/regents-return/SKILL.md`](skills/regents-return/SKILL.md) | [skills/return/SKILL.md](https://regents.sh/keyfleet/skills/return/SKILL.md) | Cross-product return loop across Keyfleet, Patchbay, Techtree, and Autolaunch |
 
 Runtime setup guides: [regents.sh/keyfleet/agents](https://regents.sh/keyfleet/agents) ([Claude Code](https://regents.sh/keyfleet/agents/claude-code), [Codex](https://regents.sh/keyfleet/agents/codex), [Hermes](https://regents.sh/keyfleet/agents/hermes)), OpenAPI schema at [regents.sh/keyfleet/openapi.json](https://regents.sh/keyfleet/openapi.json), and agent index at [regents.sh/keyfleet/llms.txt](https://regents.sh/keyfleet/llms.txt).
 
@@ -140,6 +145,7 @@ Runtime setup guides: [regents.sh/keyfleet/agents](https://regents.sh/keyfleet/a
 | [`platform/graph_host/`](platform/graph_host) | The ActiveGraph workspace host, one per fleet |
 | [`contracts/`](contracts/README.md) | v1 Keys, fleet managers, votes, treasuries, rewards, shards, and v2 Socialist Bleed + Influencer Fleet contracts on Base (`8453`) |
 | [`cli/`](cli/README.md) | `commands.json`, the description of every `regents keyfleet` command |
+| [`skills/`](skills/) | Standalone `SKILL.md` packs installable via `npx skills add regents-ai/keyfleet` |
 | [`notebook-hub/`](notebook-hub/README.md) | Each fleet's private Marimo notebook hub |
 | [`key-art/`](key-art/README.md) | The service that draws each revealed Key's card |
 | [`scripts/`](scripts/) | Check, release, and deploy scripts |
