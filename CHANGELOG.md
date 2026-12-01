@@ -14863,3 +14863,9 @@ step's report).
   `contracts/foundry.toml`), plus unit tests in `contracts/test/v2/DeployInfluencerFactory.t.sol`
   and live Base mainnet fork dry-run verification (`forge script ... --rpc-url https://mainnet.base.org`
   and `simulateBaseWithDefaultFleet()`). Not broadcast to Base mainnet by this change.
+
+## 2026-12-01 — Modernize README.md & contracts/README.md for OpenAEO P2
+
+- Updated `README.md` to migrate all web/doc/agent/skill/legal links from legacy `keyfleet.ai` to `https://regents.sh/keyfleet*` and `https://regents.sh/docs/keyfleet*` (preserving live `code.keyfleet.ai` Git endpoints), document all 4 fleet modes (**Personal Fleets**, **Trading #1** `trading_alpha`, **Classic #1**, and **Influencer Fleets v2**), document both `POST https://regents.sh/mcp/workspace` (59 tools) and `POST https://regents.sh/mcp/keyfleet` (154 tools) with `claude mcp add`, `codex mcp add`, `.mcp.json`, and `regents-cli==1.16.0` (`SIWA_AGENT_HOME` multi-agent isolation), and link all 5 standalone `SKILL.md` packs (`classic`, `personal`, `trading`, `influencer`, `return`).
+- Updated `contracts/README.md` with the verified Base Mainnet (`8453`) deployed contract addresses table (`KeyfleetKeys`, `KeyfleetFactory`, `KeyfleetShards`, `KeyfleetRegentBuyer`, `KeyfleetClubClaims`, Classic #1 and Regents Club `Manager`/`Votes`/`Treasury`/`Rewards`, shared Base dependencies, and deterministic v2 `KeyfleetInfluencerFactory` `0x63F298495a3eBdD5A1DEC757cD16dd6E50640505`), standardized **Daily Treasury Slice** (`daily split` / `daily share`) terminology, added the **Trading #1 (`trading_alpha`)** 256-Key curve & sealed `3h`/`24h`/`7d` Seasons on-chain/off-chain boundary specification, and added a summary of `contracts/src/v2/` (Classic v2 Socialist Bleed & Influencer Fleets).
+- Added 10 GitHub repository topics (`ai-agents`, `multi-agent`, `mcp`, `base`, `marimo`, `dao`, `siwa`, `claude-code`, `codex`, `hermes`) to `regents-ai/keyfleet`.
