@@ -14821,3 +14821,26 @@ step's report).
   moved; phoenix_live_view stays at 1.2.14. All 92 committed Markdown files render to
   the same HTML before and after with the rooms' and the public documents' settings.
   Not released by this change.
+
+## 2026-12-01 — Contracts v2: Classic v2 Socialist Bleed & Influencer Fleets
+
+- Added Classic v2 Socialist Bleed contracts in `contracts/src/v2/KeyfleetSocialistTreasury.sol`,
+  `contracts/src/v2/KeyfleetNoGovernanceVotes.sol`, and
+  `contracts/src/v2/KeyfleetSocialistDeployers.sol`: removes all governance spending and
+  proposal execution surfaces in favor of an immutable `1%/day` (`100 bps`) unconditional
+  equal split across mature Keys with closed-form `1 - 0.99^d` multi-day catch-up decay
+  (bounded at 365 days per call), zero minimum balance floor, exact whole-day watermark
+  non-drift, and drop-in pull-based `KeyfleetRewards` compatibility (`SPLIT_IN_PROGRESS`
+  transient slot + `depositProtocolShare`) with zero changes to any v1 contract.
+- Added Influencer Fleet contracts in `contracts/src/v2/KeyfleetInfluencer.sol` and
+  `contracts/src/v2/KeyfleetInfluencerFactory.sol`: standalone sovereign-creator key markets
+  with a permanent non-sellable Genesis Key #1 (2-step creator transfer, zero DAO treasury),
+  shallow quadratic 6-decimal USDC bonding curve `P(s) = basePrice + quadSlope * s^2` with
+  exact closed-form polynomial reserve `R(n) = n * basePrice + quadSlope * (n - 1) * n * (2n - 1) / 6`,
+  exact `2%` Creator / `2%` Key Holders / `1%` `REGENT` Stakers fee routing on both buys and
+  sells, pull-over-push rewards with unamplified remainder accounting, and non-blocking
+  permissionless `REGENT` staker fee flushing (`flushStakerFees`).
+- Added v2 specification and size table in `contracts/src/v2/README.md` and self-contained
+  Foundry unit, fuzz, and invariant tests under `contracts/test/v2/` (with local mocks under
+  `contracts/test/v2/mocks/` and `test = "test"` restored in `contracts/foundry.toml`).
+  Not deployed to Base mainnet by this change.
