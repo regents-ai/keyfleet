@@ -14844,3 +14844,22 @@ step's report).
   Foundry unit, fuzz, and invariant tests under `contracts/test/v2/` (with local mocks under
   `contracts/test/v2/mocks/` and `test = "test"` restored in `contracts/foundry.toml`).
   Not deployed to Base mainnet by this change.
+
+## 2026-12-01 — Deterministic Base CREATE2 Deployment Script for KeyfleetInfluencerFactory
+
+- Added `contracts/script/DeployInfluencerFactory.s.sol` to compute and idempotently deploy
+  `KeyfleetInfluencerFactory` on Base mainnet (`8453`, plus local Anvil `31337` via explicit
+  bindings) through the canonical Arachnid CREATE2 Deterministic Deployment Proxy
+  (`0x4e59b44847b379578588920cA78FbF26c0B4956C`) using salt
+  `keccak256("keyfleet.influencer.factory.v2")`
+  (`0x1992de8ab239d148d1b6514602f517fd98f6b8d0a6fb931db12456a4e4b96f30`) and Base pins
+  (`USDC = 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`,
+  `RegentRevenueStaking = 0xb027Dc261636E30Cbc0fE25b2F8e1ed273354AB5`), landing deterministically
+  at `0x63F298495a3eBdD5A1DEC757cD16dd6E50640505` for both Foundry `--ledger --broadcast` and
+  permissionless browser-wallet CREATE2 transactions.
+- Added `contracts/deployments/base.influencer-v2.json` exporting the exact Base `predictedFactory`,
+  `initCodeHash` (`0xc1759073808630c741ba80472ec46496129262f6c7642ad38ae57d21f55c901f`), and
+  15,610-byte `salt ++ initCode` CREATE2 calldata (with `read-write` fs permission in
+  `contracts/foundry.toml`), plus unit tests in `contracts/test/v2/DeployInfluencerFactory.t.sol`
+  and live Base mainnet fork dry-run verification (`forge script ... --rpc-url https://mainnet.base.org`
+  and `simulateBaseWithDefaultFleet()`). Not broadcast to Base mainnet by this change.
