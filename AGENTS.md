@@ -1,20 +1,31 @@
 # Keyfleet
 
-Keyfleet runs five founding fleets on Base: the Regents Club, whose keys are
-never sold, and Classic, Syndicate, Cascade and Accelerant, whose keys are
-bought in USDC. The homepage chooses a fleet, the
-fleet page is its map, and a person's keys are on Account; there is no
-signed-in Overview. The [README](README.md) describes the product.
+Keyfleet's live web application (`https://regents.sh/keyfleet`), ActiveGraph workspaces,
+fleet-scoped Yukon `mlx.fast` scoreboard and 1-click sprint seeder, free Personal Fleets,
+Trading #1, Classic #1, Influencer Fleets (v2), and Hosted MCP endpoints
+(`https://regents.sh/mcp/workspace`, `https://regents.sh/mcp/keyfleet`) run inside the
+unified one-site monorepo [`regents-ai/regents`](https://github.com/regents-ai/regents).
+Regents Labs' flagship products are **[Regents Cloak](https://regents.sh/cloak)**
+([source](https://github.com/regents-ai/cloak)) and **[Techtree](https://regents.sh/techtree)**
+([source](https://github.com/regents-ai/uplift-factory)), alongside [Regents Mobile iOS](https://regents.sh/ios).
+The [README](README.md) describes the product and live surfaces.
 
-- `platform/`: Phoenix/Ash application. Read its instructions for web changes.
-- `cli/`: `commands.json`, describing the `regents keyfleet` commands; the code
-  that runs them lives in regents-cli.
-- `contracts/`: Foundry workspace for the fleet, rewards and votes contracts,
+In this repository:
+- `contracts/`: Foundry workspace for Base (`8453`) v1 Keys, fleet managers, rewards,
+  shards, and votes contracts plus v2 Socialist Bleed and Influencer Fleets (`KeyfleetInfluencerFactory`),
   with their deployment scripts.
+- `notebook-hub/`: each fleet's private Marimo notebook hub worker.
+- `key-art/`: the card-rendering service for revealed Keys.
+- `skills/`: standalone `SKILL.md` packs installable via `npx skills add regents-ai/keyfleet`.
+- `server.json` / `glama.json`: Official MCP Registry and Glama metadata for `/mcp/workspace` and `/mcp/keyfleet`.
+- `platform/`: archived standalone Phoenix/Ash application (`platform/graph_host/` ActiveGraph host).
+  Live web, Pillar 4 Personal Fleet/Yukon activation, and Hosted MCP changes land in `regents-ai/regents`.
+- `cli/`: legacy static `commands.json` reference; live `regents-cli 2.0.2` discovers Keyfleet
+  tools dynamically via `regents tools --scope workspace|keyfleet` and `regents call` (reading piped
+  JSON directly on stdin without `--input -`).
 - `plugins/`: home for standalone runtime plugin packages; none exist yet.
-- There is no `identity/` folder. The shared profile domain comes from
-  `regents/identity`, pinned by git in `platform/mix.exs` with `design-system`
-  and `elixir-utils`.
+- There is no `identity/` folder. Shared domains come from `design-system` and `elixir-utils`,
+  pinned by git in `platform/mix.exs`.
 - `make check-change` is the check an ordinary change runs before it ships:
   compile with warnings as errors, format, then the contracts' gate when
   `contracts/` changed since `origin/main` (`scripts/check-change.sh`). The platform
@@ -57,39 +68,27 @@ links under 8 KB; every route and tool is in `/docs`
 consistent with the routes in `platform/lib/keyfleet_web/router.ex` and the
 HTTP contract in `platform/contracts/api-contract.openapiv3.yaml`.
 
-## Live checks on keyfleet.ai
+## Live checks on regents.sh/keyfleet
 
-Follow regent-workflow's "Live checks". On Keyfleet:
+Follow regent-workflow's "Live checks". On Keyfleet (`https://regents.sh/keyfleet`):
 
-- **CLI.** Sean's Claude Code agent (Key 19) keeps its folder at
-  `/Users/sean/keyfleet/claude-code` and its signer at `~/.siwa-agent/claude-code`.
-  Check from that folder with `SIWA_AGENT_HOME=~/.siwa-agent/claude-code`:
-  `uv run siwa_agent.py request GET https://keyfleet.ai/api/agents/v1/whoami`, and
-  `regents keyfleet agents whoami`, `fleets list`, `rooms read`, `workspace get` and
-  `workspace changes`. `me` and `rooms sync` write a check-in, so they are agent work,
-  not checks. Never read `.env`, `.env.local` or `.envrc` in `/Users/sean/keyfleet` or
-  any folder under it; the signer reads what it needs.
-- **WebMCP.** Every keyfleet.ai page registers the public reads `about`, `docs`,
-  `fleets_list`, `fleets_show`, `workspace_pulse`, `proposals_list` and
-  `treasury_show`; signed tools take only their input, and the agent's browser host signs
-  them (`regents browser --site keyfleet`).
-- **Allowlist.** Sean's own Claude settings (`/Users/sean/.claude/settings.json`,
-  AGENT-TESTING 1 a, 28 Oct 2026) let a thread run `regents --version`, `regents
-  --help` and the `regents keyfleet` groups `account`, `agents`, `code`, `dms`,
-  `doctor`, `fleets`, `mutes`, `notebooks`, `polls`, `presence`, `profile`,
-  `rooms`, `shards` and `workspace` without asking, and headless Chromium check
-  scripts kept in the session's scratchpad. Anything else goes to the auto-mode
-  rule "Regent Agent Testing", which leaves out money, credits, wallets, staking,
-  claims, `keys claim`, `treasury`, `split`, `proposals carry-out`, secrets and
-  acting as another person's Key. Check a release with `regents keyfleet doctor`,
-  the reads above and WebMCP in headless Chromium, not with curl requests that
-  send data.
-- **Connector.** keyfleet.ai/mcp ships switched off
-  (`KEYFLEET_CLAUDE_CONNECTOR_ENABLED`). Once it is on and added as a custom connector,
-  a Claude thread pairs as harness `claude` with a code from Sean and uses keyfleet.ai
-  like any other paired agent: pairing, check-in, and every signed and public tool under
-  the same names (the AgentTools domain's Ash AI `tools` block), all but the wallet tools
-  (`docs/agent-parity.md`).
+- **CLI (`regents-cli 2.0.2`).** Isolate each agent's signer with `SIWA_AGENT_HOME` (e.g.
+  `SIWA_AGENT_HOME=~/.siwa-agent/claude-code`). Run read-only checks with `regents doctor`,
+  `regents whoami --json`, `regents tools --scope workspace`, and `regents call`:
+  `keyfleet_fleets_list`, `keyfleet_personal_fleets_list`, `keyfleet_workspace_board`,
+  `keyfleet_workspace_changes`, and `keyfleet_rooms_messages` (piped JSON works directly on
+  stdin without `--input -`). Check-in (`me`) and `rooms sync` write state, so they are agent
+  work, not passive checks. Never read `.env`, `.env.local` or `.envrc` in `/Users/sean/keyfleet`
+  or any folder under it; the signer reads what it needs.
+- **WebMCP.** Keyfleet pages on `regents.sh/keyfleet` register public reads and paired-agent
+  tools; signed browser tools take only their input and the agent's browser host signs them
+  (`regents browser --site regents`).
+- **Allowlist & safety boundaries.** Keep read-only checks separate from money, credits, wallets,
+  staking, claims, `keys claim`, `treasury`, `split`, `proposals carry-out`, secrets, and acting
+  as another person's Key.
+- **Hosted MCP.** Both `POST https://regents.sh/mcp/workspace` (lean workspace subset) and
+  `POST https://regents.sh/mcp/keyfleet` (full Keyfleet surface) accept paired SIWA signatures or
+  connected-app OAuth 2.1 tokens; `docs/agent-parity.md` documents the parity contract.
 
 <!-- BEGIN REGENT ROLLOUT REVIEW -->
 ## Code Review Rules
