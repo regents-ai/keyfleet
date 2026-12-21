@@ -94,6 +94,7 @@ defmodule Keyfleet.MixProject do
       # it calls. regent_mcp_agents names regent_oauth by path; this pin replaces it.
       {:regent_oauth,
        git: @elixir_utils, ref: @elixir_utils_ref, sparse: "oauth", override: true},
+      {:boruta, "== 2.3.9", override: true},
       {:regent_mcp_agents, git: @elixir_utils, ref: @elixir_utils_ref, sparse: "mcp_agents"},
       {:simple_sat, "~> 0.1"},
       {:sourceror, "~> 1.12", only: :dev, runtime: false},
