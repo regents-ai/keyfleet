@@ -36,6 +36,7 @@
     "@modelcontextprotocol/server": "2.4.0",
     "@modelcontextprotocol/core": "2.4.0",
     "zod": "4.6.7",
-    "ws@^7.0.0": "7.5.14"
+    "ws@^7.0.0": "7.5.14",
+    "es-toolkit": "1.54.0"
   }
 }
